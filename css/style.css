@@ -1,0 +1,526 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+html, body {
+    height: 100%;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 加载动画 */
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading p {
+    display: none;
+}
+
+/* 视频容器 */
+.video-wrapper {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    overflow: hidden;
+}
+
+.main-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: auto;
+    aspect-ratio: 9 / 16;
+}
+
+/* 隐藏所有视频控制元素 */
+.main-video::-webkit-media-controls {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-enclosure {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-panel {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-play-button {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-timeline {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-current-time-display {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-time-remaining-display {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-mute-button {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-volume-slider {
+    display: none !important;
+}
+
+.main-video::-webkit-media-controls-fullscreen-button {
+    display: none !important;
+}
+
+/* 交互按钮容器 */
+.button-container {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.button-container.hidden {
+    display: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* 交互按钮样式 - 参考图片中的红色按钮 */
+.interaction-btn {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 18px 60px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 15px rgba(255, 68, 68, 0.4),
+        0 0 30px rgba(255, 68, 68, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-width: 200px;
+    text-align: center;
+    font-family: inherit;
+}
+
+.interaction-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.interaction-btn:hover::before {
+    left: 100%;
+}
+
+.interaction-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(255, 68, 68, 0.5),
+        0 0 40px rgba(255, 68, 68, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.interaction-btn:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 2px 10px rgba(255, 68, 68, 0.4),
+        0 0 20px rgba(255, 68, 68, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.interaction-btn:focus {
+    outline: none;
+}
+
+/* 移动端按钮适配 */
+@media (max-width: 768px) {
+    .interaction-btn {
+        padding: 16px 50px;
+        font-size: 20px;
+        min-width: 180px;
+        border-radius: 10px;
+    }
+
+    .button-container {
+        bottom: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .interaction-btn {
+        padding: 14px 40px;
+        font-size: 18px;
+        min-width: 160px;
+    }
+
+    .button-container {
+        bottom: 120px;
+    }
+}
+
+/* 视频控制栏 - 已隐藏 */
+.video-controls {
+    display: none !important;
+}
+
+/* 错误提示 */
+.error-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.error-message.hidden {
+    display: none;
+}
+
+.error-message p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.retry-btn {
+    background: #ff4444;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 30px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.retry-btn:hover {
+    background: #cc0000;
+}
+
+/* 开始播放按钮 */
+.start-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.start-play-btn.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 音乐开关按钮（右上角） - 定位在视频画面内 */
+.audio-toggle-btn {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: #333;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    /* 位置将通过JavaScript动态调整 */
+    overflow: visible;
+    text-shadow: none;
+    -webkit-text-stroke: none;
+}
+
+/* 有声音状态 - 半透明，无辉光 */
+.audio-toggle-btn:not(.muted) {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    animation: musicFloat 2s ease-in-out infinite;
+}
+
+@keyframes musicFloat {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.05) translateY(-2px);
+    }
+}
+
+/* 静音状态 - 半透明灰色背景，降低亮度 */
+.audio-toggle-btn.muted {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* 静音状态时添加斜杠 */
+.audio-toggle-btn.muted::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    background: rgba(200, 50, 50, 0.9);
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 2;
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+    border-radius: 1px;
+}
+
+.audio-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+.audio-toggle-btn:not(.muted):hover {
+    filter: none;
+    animation: musicFloat 1.5s ease-in-out infinite;
+}
+
+.audio-toggle-btn.muted:hover {
+    opacity: 0.9;
+    transform: scale(1.1);
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.audio-toggle-btn.muted:hover::after {
+    background: rgba(220, 60, 60, 1);
+    width: 22px;
+}
+
+.audio-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+.audio-toggle-btn:focus {
+    outline: none;
+}
+
+/* 按钮内部图标容器 */
+.audio-toggle-btn span {
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    text-shadow: none;
+    -webkit-text-stroke: none;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+/* 开启状态：图标浅白色半透明，轻微动画，无辉光 */
+.audio-toggle-btn:not(.muted) span {
+    opacity: 0.75;
+    animation: musicWave 1.8s ease-in-out infinite;
+    filter: brightness(0) invert(1) opacity(0.75);
+    -webkit-filter: brightness(0) invert(1) opacity(0.75);
+}
+
+@keyframes musicWave {
+    0%, 100% {
+        transform: scale(1) rotate(0deg) translateY(0);
+    }
+    25% {
+        transform: scale(1.05) rotate(-5deg) translateY(-1px);
+    }
+    50% {
+        transform: scale(1.08) rotate(0deg) translateY(-2px);
+    }
+    75% {
+        transform: scale(1.05) rotate(5deg) translateY(-1px);
+    }
+}
+
+/* 静音状态：图标更透明且无动画 */
+.audio-toggle-btn.muted span {
+    animation: none;
+    opacity: 0.4;
+    filter: brightness(0) invert(1) opacity(0.4);
+    -webkit-filter: brightness(0) invert(1) opacity(0.4);
+    transform: scale(0.95);
+}
+
+/* 竖屏视频适配（1080*1920 - 9:16比例） */
+@media (orientation: portrait) {
+    .main-video {
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        object-fit: cover;
+    }
+
+    .audio-toggle-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+    
+    .audio-toggle-btn.muted::after {
+        width: 22px;
+    }
+}
+
+/* 移动端竖屏专用样式 - 确保视频填满屏幕 */
+@media (orientation: portrait) and (max-width: 768px) {
+    .main-video {
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        object-fit: cover;
+    }
+}
+
+@media (orientation: landscape) {
+    .main-video {
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        background: #000;
+    }
+}
+
+/* 移动端音乐按钮适配 */
+@media (max-width: 768px) {
+    .audio-toggle-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+    
+    .audio-toggle-btn.muted::after {
+        width: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .audio-toggle-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+    
+    .audio-toggle-btn.muted::after {
+        width: 18px;
+    }
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 横屏适配 */
+@media (orientation: landscape) and (max-height: 500px) {
+    .button-container {
+        bottom: 60px;
+    }
+
+    .interaction-btn {
+        padding: 12px 40px;
+        font-size: 18px;
+    }
+}
+

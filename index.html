@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>AI动画 Hackathon 邀请函</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 加载动画 -->
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- 视频容器 -->
+        <div class="video-wrapper">
+            <video id="mainVideo" class="main-video" preload="auto" muted playsinline webkit-playsinline
+                x5-video-player-type="h5-page"
+                x5-video-player-fullscreen="false"
+                x5-video-orientation="portrait">
+                <source src="邀请函1080_x264.mp4" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+
+
+            <!-- 交互按钮容器 -->
+            <div id="buttonContainer" class="button-container hidden">
+                <button id="interactionBtn" class="interaction-btn">
+                    <span id="buttonText">点击开启</span>
+                </button>
+            </div>
+
+            <!-- 音乐开关按钮（右上角） -->
+            <button id="audioToggleBtn" class="audio-toggle-btn" title="音乐开关">
+                <span id="audioIcon">🎵</span>
+            </button>
+
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="errorMessage" class="error-message hidden">
+            <p>视频加载失败，请检查网络连接</p>
+            <button id="retryBtn" class="retry-btn">重试</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
